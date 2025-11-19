@@ -117,6 +117,13 @@ local function get_config()
         SHORTCUTS = {
             PAUSE_AND_CAPTURE = {user_config.shortcut_pause_and_capture or "Shift+d", "Pause and capture to Anki"},
             SHOW_COMMANDS = {user_config.shortcut_show_commands or "Shift+h", "Show all commands"}
+        },
+        OLLAMA = {
+            ENABLED = user_config.ollama_enabled or 'false',
+            URL = user_config.ollama_url or 'http://localhost:11434',
+            MODEL = user_config.ollama_model or '',  -- Empty string lets Ollama use its default model
+            TARGET_LANGUAGE = user_config.ollama_target_language or 'English',
+            TIMEOUT = tonumber(user_config.ollama_timeout) or 30
         }
     }
 end

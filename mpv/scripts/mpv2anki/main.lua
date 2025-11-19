@@ -25,6 +25,7 @@ local views = require('modules.views')
 local subs = require('modules.subtitles')
 local audio  = require('modules.audio')
 local screenshot = require('modules.screenshot')
+local ollama = require('modules.ollama')
 local config = require('config')
 local helper = require('helper')
 
@@ -94,9 +95,16 @@ local function capture_to_anki()
     
     local sub1, sub2 = subs.get_subtitles()
 
+    -- Translate with Ollama if sub2 is empty and Ollama is enabled
+    local translation = sub2
+    if (not sub2 or sub2 == "") and config.OLLAMA and config.OLLAMA.ENABLED == 'true' then
+        mp.osd_message("Translating with Ollama...", 1)
+        translation = ollama.translate(sub1) or ""
+    end
+
     local note_data = {
         sub1 = sub1,
-        sub2 = sub2,
+        sub2 = translation,
         screenshot_filename = screenshot_filename,
         audio_filename = audio_filename
     }
